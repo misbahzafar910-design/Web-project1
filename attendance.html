@@ -1,0 +1,818 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniConnect | Attendance</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .attendance-welcome {
+            background: linear-gradient(120deg, #1d4e89, #3478bd);
+            color: white;
+            padding: 28px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .attendance-welcome h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .attendance-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .attendance-card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .attendance-bar,
+        .subject-progress {
+            height: 12px;
+            background: #e8edf3;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .attendance-fill,
+        .subject-fill {
+            height: 100%;
+            background: #28a66a;
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        .attendance-bar-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .attendance-message {
+            background: #eaf8f0;
+            color: #218653;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        /* FORM */
+
+        .attendance-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #3478bd;
+        }
+
+        .form-buttons {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #1d4e89;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e8edf3;
+            color: #333;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .attendance-table th,
+        .attendance-table td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .attendance-table th {
+            background: #f5f7fa;
+            color: #444;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .present {
+            background: #e4f7ec;
+            color: #218653;
+        }
+
+        .absent {
+            background: #ffebeb;
+            color: #d33;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 7px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 2px;
+            font-size: 12px;
+        }
+
+        .edit-btn {
+            background: #e6f0ff;
+            color: #1d4e89;
+        }
+
+        .delete-btn {
+            background: #ffe8e8;
+            color: #d33;
+        }
+
+        .subject-row {
+            display: grid;
+            grid-template-columns: 1.5fr 2fr 60px;
+            align-items: center;
+            gap: 20px;
+            padding: 17px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .subject-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .subject-info strong {
+            font-size: 14px;
+        }
+
+        .subject-info span {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .attendance-percent {
+            font-size: 14px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #888;
+            padding: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .attendance-form {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .attendance-welcome h1 {
+                font-size: 20px;
+            }
+
+            .subject-row {
+                grid-template-columns: 1fr 55px;
+                gap: 10px;
+            }
+
+            .subject-progress {
+                grid-column: 1;
+            }
+
+            .attendance-percent {
+                grid-column: 2;
+                grid-row: 1 / 3;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">UniConnect</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="profile.html">👤 My Profile</a>
+            <a href="attendance.html" class="active">📊 Attendance</a>
+            <a href="results.html">📋 Results</a>
+            <a href="courses.html">📚 Courses</a>
+            <a href="timetable.html">🗓 Timetable</a>
+            <a href="assignments.html">📝 Assignments</a>
+            <a href="notifications.html">🔔 Notifications</a>
+        </nav>
+
+        <a href="#" class="logout" onclick="logoutStudent()">↪ Logout</a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="topbar">
+            <div>
+                <h2>Attendance Management</h2>
+                <p>Add, edit and manage student attendance</p>
+            </div>
+
+            <div class="student-info">
+                <span>👩‍🎓</span>
+                <div>
+                    <strong id="attendanceStudentName">Student</strong>
+                    <small>BS Computer Science</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="attendance-welcome">
+            <div>
+                <h1>Your Attendance Overview</h1>
+                <p>Manage student attendance records.</p>
+            </div>
+            <span style="font-size:42px;">📊</span>
+        </section>
+
+        <!-- SUMMARY -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📅</div>
+                <p>Total Classes</p>
+                <h2 id="totalClasses">0</h2>
+                <small>Recorded classes</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Present Classes</p>
+                <h2 id="presentClasses">0</h2>
+                <small>Classes attended</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">✕</div>
+                <p>Absent Classes</p>
+                <h2 id="absentClasses">0</h2>
+                <small>Classes missed</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">📈</div>
+                <p>Overall Attendance</p>
+                <h2 id="attendancePercentage">0%</h2>
+                <small>Attendance percentage</small>
+            </div>
+
+        </section>
+
+        <!-- OVERALL PROGRESS -->
+        <section class="attendance-card">
+
+            <h2>Overall Attendance Progress</h2>
+
+            <p class="card-subtitle">
+                Attendance performance based on recorded classes.
+            </p>
+
+            <div class="attendance-bar">
+                <div class="attendance-fill" id="overallFill" style="width:0%;"></div>
+            </div>
+
+            <div class="attendance-bar-info">
+                <span id="progressText">0% Attended</span>
+                <span>100% Total</span>
+            </div>
+
+            <div class="attendance-message" id="attendanceMessage">
+                No attendance records are available yet.
+            </div>
+
+        </section>
+
+        <!-- ADD ATTENDANCE FORM -->
+        <section class="attendance-card">
+
+            <h2 id="formHeading">Add Student Attendance</h2>
+
+            <p class="card-subtitle">
+                Enter student details and mark attendance.
+            </p>
+
+            <form id="attendanceForm" class="attendance-form">
+
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName"
+                        placeholder="Enter student name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number</label>
+                    <input type="text" id="rollNumber"
+                        placeholder="Enter roll number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject"
+                        placeholder="Enter subject name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="attendanceDate">Date</label>
+                    <input type="date" id="attendanceDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="attendanceStatus">Attendance Status</label>
+                    <select id="attendanceStatus" required>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                    </select>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary" id="saveButton">
+                        + Add Attendance
+                    </button>
+
+                    <button type="button" class="btn btn-secondary"
+                        id="cancelButton" onclick="cancelEdit()" style="display:none;">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- ATTENDANCE RECORDS -->
+        <section class="attendance-card">
+
+            <h2>Student Attendance Records</h2>
+
+            <p class="card-subtitle">
+                All added student attendance records are shown here.
+            </p>
+
+            <div class="table-container">
+                <table class="attendance-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTableBody">
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <!-- SUBJECT-WISE ATTENDANCE -->
+        <section class="attendance-card">
+
+            <h2>Subject-wise Attendance</h2>
+
+            <p class="card-subtitle">
+                Attendance percentage for each subject.
+            </p>
+
+            <div id="subjectAttendance"></div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 UniConnect. All Rights Reserved.
+        </footer>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        // Display logged-in student's name
+        const loggedInStudent = JSON.parse(
+            localStorage.getItem("loggedInStudent")
+        );
+
+        if (loggedInStudent) {
+            document.getElementById("attendanceStudentName").textContent =
+                loggedInStudent.name || "Student";
+        }
+
+        // Attendance data
+        let attendanceRecords = JSON.parse(
+            localStorage.getItem("uniConnectAttendanceRecords")
+        ) || [];
+
+        let editingId = null;
+
+        const attendanceForm = document.getElementById("attendanceForm");
+        const tableBody = document.getElementById("attendanceTableBody");
+
+        // Today's date
+        document.getElementById("attendanceDate").value =
+            new Date().toISOString().split("T")[0];
+
+        // Save data
+        function saveAttendanceData() {
+            localStorage.setItem(
+                "uniConnectAttendanceRecords",
+                JSON.stringify(attendanceRecords)
+            );
+        }
+
+        // Safe text for HTML
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, function(char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+        }
+
+        // Add or update attendance
+        attendanceForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const record = {
+                id: editingId || Date.now().toString(),
+                studentName: document.getElementById("studentName").value.trim(),
+                rollNumber: document.getElementById("rollNumber").value.trim(),
+                subject: document.getElementById("subject").value.trim(),
+                date: document.getElementById("attendanceDate").value,
+                status: document.getElementById("attendanceStatus").value
+            };
+
+            if (editingId) {
+
+                const index = attendanceRecords.findIndex(
+                    item => item.id === editingId
+                );
+
+                if (index !== -1) {
+                    attendanceRecords[index] = record;
+                }
+
+                alert("Attendance updated successfully!");
+
+            } else {
+
+                attendanceRecords.push(record);
+                alert("Attendance added successfully!");
+
+            }
+
+            saveAttendanceData();
+            cancelEdit();
+            renderAttendance();
+        });
+
+        // Display attendance records
+        function renderAttendance() {
+
+            tableBody.innerHTML = "";
+
+            if (attendanceRecords.length === 0) {
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No attendance records available. Add a record above.
+                        </td>
+                    </tr>
+                `;
+
+            } else {
+
+                attendanceRecords.forEach(record => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                        <td>${escapeHTML(record.studentName)}</td>
+                        <td>${escapeHTML(record.rollNumber)}</td>
+                        <td>${escapeHTML(record.subject)}</td>
+                        <td>${escapeHTML(record.date)}</td>
+                        <td>
+                            <span class="status ${record.status === "Present" ? "present" : "absent"}">
+                                ${escapeHTML(record.status)}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="action-btn edit-btn"
+                                onclick="editAttendance('${record.id}')">
+                                Edit
+                            </button>
+
+                            <button class="action-btn delete-btn"
+                                onclick="deleteAttendance('${record.id}')">
+                                Delete
+                            </button>
+                        </td>
+                    `;
+
+                    tableBody.appendChild(row);
+                });
+            }
+
+            updateSummary();
+            updateSubjectAttendance();
+        }
+
+        // Edit attendance
+        function editAttendance(id) {
+
+            const record = attendanceRecords.find(item => item.id === id);
+
+            if (!record) return;
+
+            editingId = id;
+
+            document.getElementById("studentName").value = record.studentName;
+            document.getElementById("rollNumber").value = record.rollNumber;
+            document.getElementById("subject").value = record.subject;
+            document.getElementById("attendanceDate").value = record.date;
+            document.getElementById("attendanceStatus").value = record.status;
+
+            document.getElementById("formHeading").textContent =
+                "Edit Student Attendance";
+
+            document.getElementById("saveButton").textContent =
+                "Update Attendance";
+
+            document.getElementById("cancelButton").style.display =
+                "inline-block";
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Delete attendance
+        function deleteAttendance(id) {
+
+            if (confirm("Are you sure you want to delete this attendance record?")) {
+
+                attendanceRecords = attendanceRecords.filter(
+                    item => item.id !== id
+                );
+
+                saveAttendanceData();
+                renderAttendance();
+
+                alert("Attendance deleted successfully!");
+            }
+        }
+
+        // Cancel edit
+        function cancelEdit() {
+
+            editingId = null;
+            attendanceForm.reset();
+
+            document.getElementById("attendanceDate").value =
+                new Date().toISOString().split("T")[0];
+
+            document.getElementById("formHeading").textContent =
+                "Add Student Attendance";
+
+            document.getElementById("saveButton").textContent =
+                "+ Add Attendance";
+
+            document.getElementById("cancelButton").style.display =
+                "none";
+        }
+
+        // Update summary cards
+        function updateSummary() {
+
+            const total = attendanceRecords.length;
+
+            const present = attendanceRecords.filter(
+                item => item.status === "Present"
+            ).length;
+
+            const absent = attendanceRecords.filter(
+                item => item.status === "Absent"
+            ).length;
+
+            const percentage = total > 0
+                ? Math.round((present / total) * 100)
+                : 0;
+
+            document.getElementById("totalClasses").textContent = total;
+            document.getElementById("presentClasses").textContent = present;
+            document.getElementById("absentClasses").textContent = absent;
+            document.getElementById("attendancePercentage").textContent =
+                percentage + "%";
+
+            document.getElementById("overallFill").style.width =
+                percentage + "%";
+
+            document.getElementById("progressText").textContent =
+                percentage + "% Attended";
+
+            const message = document.getElementById("attendanceMessage");
+
+            if (total === 0) {
+                message.textContent =
+                    "No attendance records are available yet.";
+            } else if (percentage >= 75) {
+                message.textContent =
+                    "Good work! Attendance is above 75%.";
+            } else {
+                message.textContent =
+                    "Attendance is below 75%. Keep checking your records.";
+            }
+        }
+
+        // Subject-wise attendance
+        function updateSubjectAttendance() {
+
+            const container = document.getElementById("subjectAttendance");
+            container.innerHTML = "";
+
+            const subjects = {};
+
+            attendanceRecords.forEach(record => {
+
+                const subjectName = record.subject;
+
+                if (!subjects[subjectName]) {
+                    subjects[subjectName] = {
+                        total: 0,
+                        present: 0
+                    };
+                }
+
+                subjects[subjectName].total++;
+
+                if (record.status === "Present") {
+                    subjects[subjectName].present++;
+                }
+            });
+
+            const subjectNames = Object.keys(subjects);
+
+            if (subjectNames.length === 0) {
+                container.innerHTML = `
+                    <p class="empty-message">
+                        Subject-wise attendance will appear here after adding records.
+                    </p>
+                `;
+                return;
+            }
+
+            subjectNames.forEach(name => {
+
+                const data = subjects[name];
+
+                const percentage = Math.round(
+                    (data.present / data.total) * 100
+                );
+
+                const row = document.createElement("div");
+                row.className = "subject-row";
+
+                row.innerHTML = `
+                    <div class="subject-info">
+                        <strong>${escapeHTML(name)}</strong>
+                        <span>${data.present} / ${data.total} Classes Present</span>
+                    </div>
+
+                    <div class="subject-progress">
+                        <div class="subject-fill"
+                            style="width:${percentage}%;">
+                        </div>
+                    </div>
+
+                    <span class="attendance-percent">
+                        ${percentage}%
+                    </span>
+                `;
+
+                container.appendChild(row);
+            });
+        }
+
+        // Initial display
+        renderAttendance();
+    </script>
+
+</body>
+</html>
+
+

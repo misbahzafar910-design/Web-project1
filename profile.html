@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniConnect | My Profile</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* SECTION HEADINGS */
+
+        .profile-card-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        /* EDIT BUTTONS */
+
+        .section-edit-btn {
+            background: #3478d4;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .section-edit-btn:hover {
+            background: #245da9;
+        }
+
+        /* EDIT FORMS */
+
+        .edit-form {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .edit-form .profile-details {
+            margin-bottom: 20px;
+        }
+
+        .edit-form input,
+        .edit-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            font-size: 15px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            background: #ffffff;
+            color: #26364a;
+        }
+
+        .edit-form label {
+            display: block;
+            color: #77818d;
+            margin-top: 12px;
+        }
+
+        /* FORM ACTIONS */
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-actions button {
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: #3478d4;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #e5e9ef;
+            color: #26364a;
+        }
+
+        .save-btn:hover {
+            background: #245da9;
+        }
+
+        .cancel-btn:hover {
+            background: #d4dae2;
+        }
+
+        .profile-actions {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .profile-card-heading {
+                align-items: flex-start;
+            }
+
+            .section-edit-btn {
+                padding: 8px 12px;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="dashboard-body">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">UniConnect</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="profile.html" class="active">👤 My Profile</a>
+            <a href="attendance.html">📊 Attendance</a>
+            <a href="results.html">📋 Results</a>
+            <a href="courses.html">📚 Courses</a>
+            <a href="timetable.html">🗓 Timetable</a>
+            <a href="assignments.html">📝 Assignments</a>
+            <a href="notifications.html">🔔 Notifications</a>
+
+        </nav>
+
+        <a href="#" class="logout"
+           onclick="logoutStudent(); return false;">
+            ↪ Logout
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2>My Profile</h2>
+                <p>View and manage your student information</p>
+            </div>
+
+            <div class="student-info">
+
+                <span>👩‍🎓</span>
+
+                <div>
+                    <strong id="profileTopName">Student Name</strong>
+                    <small>BS Computer Science</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PROFILE HEADER -->
+
+        <section class="profile-header">
+
+            <div class="profile-avatar">👩‍🎓</div>
+
+            <div class="profile-heading">
+
+                <h1 id="profileStudentName">Student Name</h1>
+
+                <p>BS Computer Science Student</p>
+
+                <span class="student-status">
+                    ● Active Student
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             PERSONAL INFORMATION
+        ================================== -->
+
+        <section class="profile-card">
+
+            <div class="profile-card-heading">
+
+                <h2>Personal Information</h2>
+
+                <button type="button"
+                        class="section-edit-btn"
+                        onclick="editPersonal()">
+                    ✏ Edit
+                </button>
+
+            </div>
+
+
+            <!-- PERSONAL DETAILS -->
+
+            <div class="profile-details">
+
+                <div class="profile-field">
+                    <label>Full Name</label>
+                    <p id="personalName">Not Provided</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Student ID</label>
+                    <p id="personalStudentId">Not Provided</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Email Address</label>
+                    <p id="personalEmail">Not Provided</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Phone Number</label>
+                    <p id="personalPhone">Not Provided</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Gender</label>
+                    <p id="personalGender">Not Provided</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>City</label>
+                    <p id="personalCity">Not Provided</p>
+                </div>
+
+            </div>
+
+
+            <!-- PERSONAL EDIT FORM -->
+
+            <div class="edit-form" id="personalEditForm">
+
+                <h3>Edit Personal Information</h3>
+
+                <form onsubmit="savePersonal(event)">
+
+                    <div class="profile-details">
+
+                        <div class="profile-field">
+
+                            <label for="editName">Full Name</label>
+
+                            <input type="text"
+                                   id="editName"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label>Student ID</label>
+
+                            <input type="text"
+                                   id="editStudentId"
+                                   disabled>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label>Email Address</label>
+
+                            <input type="email"
+                                   id="editEmail"
+                                   disabled>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="editPhone">Phone Number</label>
+
+                            <input type="tel"
+                                   id="editPhone"
+                                   placeholder="Enter phone number">
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="editGender">Gender</label>
+
+                            <select id="editGender">
+
+                                <option value="">Select Gender</option>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                                <option value="Prefer not to say">
+                                    Prefer not to say
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="editCity">City</label>
+
+                            <input type="text"
+                                   id="editCity"
+                                   placeholder="Enter your city">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="save-btn">
+                            Save Changes
+                        </button>
+
+                        <button type="button"
+                                class="cancel-btn"
+                                onclick="cancelPersonal()">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ACADEMIC INFORMATION
+        ================================== -->
+
+        <section class="profile-card" id="academicInformation">
+
+            <div class="profile-card-heading">
+
+                <h2>Academic Information</h2>
+
+                <button type="button"
+                        class="section-edit-btn"
+                        onclick="editAcademic()">
+                    ✏ Edit
+                </button>
+
+            </div>
+
+
+            <!-- ACADEMIC DETAILS -->
+
+            <div class="profile-details">
+
+                <div class="profile-field">
+                    <label>University</label>
+                    <p id="academicUniversity">
+                        Fatima Jinnah Women University
+                    </p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Department</label>
+                    <p id="academicDepartment">
+                        Computer Science
+                    </p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Degree Program</label>
+                    <p id="academicDegree">
+                        BS Computer Science
+                    </p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Current Semester</label>
+                    <p id="academicSemester">
+                        6th Semester
+                    </p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Admission Year</label>
+                    <p id="academicYear">2024</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Current CGPA</label>
+                    <p id="academicCGPA">3.30</p>
+                </div>
+
+            </div>
+
+
+            <!-- ACADEMIC EDIT FORM -->
+
+            <div class="edit-form" id="academicEditForm">
+
+                <h3>Edit Academic Information</h3>
+
+                <form onsubmit="saveAcademic(event)">
+
+                    <div class="profile-details">
+
+                        <div class="profile-field">
+
+                            <label for="editUniversity">University</label>
+
+                            <input type="text"
+                                   id="editUniversity"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="editDepartment">Department</label>
+
+                            <input type="text"
+                                   id="editDepartment"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="editDegree">Degree Program</label>
+
+                            <input type="text"
+                                   id="editDegree"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="editSemester">Current Semester</label>
+
+                            <input type="text"
+                                   id="editSemester"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="editYear">Admission Year</label>
+
+                            <input type="number"
+                                   id="editYear"
+                                   min="2000"
+                                   max="2100"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="editCGPA">Current CGPA</label>
+
+                            <input type="number"
+                                   id="editCGPA"
+                                   min="0"
+                                   max="4"
+                                   step="0.01"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="save-btn">
+                            Save Changes
+                        </button>
+
+                        <button type="button"
+                                class="cancel-btn"
+                                onclick="cancelAcademic()">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            © 2026 UniConnect. All Rights Reserved.
+
+        </footer>
+
+    </main>
+
+
+    <!-- EXISTING PROJECT JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+
+    <!-- PROFILE PAGE JAVASCRIPT -->
+
+    <script>
+
+        // ==================================
+        // GET STUDENT SESSION
+        // ==================================
+
+        function getCurrentStudent() {
+
+            try {
+
+                return JSON.parse(
+                    localStorage.getItem("loggedInStudent")
+                );
+
+            } catch (error) {
+
+                return null;
+
+            }
+
+        }
+
+
+        // ==================================
+        // GET ACADEMIC INFORMATION
+        // ==================================
+
+        function getAcademicData() {
+
+            const defaultData = {
+
+                university: "Fatima Jinnah Women University",
+                department: "Computer Science",
+                degree: "BS Computer Science",
+                semester: "6th Semester",
+                year: "2024",
+                cgpa: "3.30"
+
+            };
+
+            try {
+
+                const savedData = JSON.parse(
+                    localStorage.getItem("studentAcademic")
+                );
+
+                return savedData
+                    ? { ...defaultData, ...savedData }
+                    : defaultData;
+
+            } catch (error) {
+
+                return defaultData;
+
+            }
+
+        }
+
+
+        // ==================================
+        // DISPLAY PERSONAL INFORMATION
+        // ==================================
+
+        function displayPersonal() {
+
+            const student = getCurrentStudent();
+
+            if (!student) {
+
+                window.location.href = "index.html";
+                return;
+
+            }
+
+            document.getElementById("profileTopName").textContent =
+                student.name || "Student Name";
+
+            document.getElementById("profileStudentName").textContent =
+                student.name || "Student Name";
+
+            document.getElementById("personalName").textContent =
+                student.name || "Not Provided";
+
+            document.getElementById("personalStudentId").textContent =
+                student.studentId || "Not Provided";
+
+            document.getElementById("personalEmail").textContent =
+                student.email || "Not Provided";
+
+            document.getElementById("personalPhone").textContent =
+                student.phone || "Not Provided";
+
+            document.getElementById("personalGender").textContent =
+                student.gender || "Not Provided";
+
+            document.getElementById("personalCity").textContent =
+                student.city || "Not Provided";
+
+        }
+
+
+        // ==================================
+        // EDIT PERSONAL INFORMATION
+        // ==================================
+
+        function editPersonal() {
+
+            const student = getCurrentStudent();
+
+            if (!student) {
+
+                window.location.href = "index.html";
+                return;
+
+            }
+
+            document.getElementById("editName").value =
+                student.name || "";
+
+            document.getElementById("editStudentId").value =
+                student.studentId || "";
+
+            document.getElementById("editEmail").value =
+                student.email || "";
+
+            document.getElementById("editPhone").value =
+                student.phone || "";
+
+            document.getElementById("editGender").value =
+                student.gender || "";
+
+            document.getElementById("editCity").value =
+                student.city || "";
+
+            document.getElementById("personalEditForm").style.display =
+                "block";
+
+            document.getElementById("personalEditForm").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+
+        // ==================================
+        // SAVE PERSONAL INFORMATION
+        // ==================================
+
+        function savePersonal(event) {
+
+            event.preventDefault();
+
+            const student = getCurrentStudent();
+
+            if (!student) {
+
+                alert("Please login again!");
+
+                window.location.href = "index.html";
+                return;
+
+            }
+
+            student.name =
+                document.getElementById("editName").value.trim();
+
+            student.phone =
+                document.getElementById("editPhone").value.trim();
+
+            student.gender =
+                document.getElementById("editGender").value;
+
+            student.city =
+                document.getElementById("editCity").value.trim();
+
+
+            // UPDATE LOGIN SESSION
+
+            localStorage.setItem(
+                "loggedInStudent",
+                JSON.stringify(student)
+            );
+
+
+            // UPDATE REGISTERED ACCOUNT
+
+            try {
+
+                const account = JSON.parse(
+                    localStorage.getItem("studentAccount")
+                );
+
+                if (account && account.email === student.email) {
+
+                    account.name = student.name;
+                    account.phone = student.phone;
+                    account.gender = student.gender;
+                    account.city = student.city;
+
+                    localStorage.setItem(
+                        "studentAccount",
+                        JSON.stringify(account)
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.log("Account update error:", error);
+
+            }
+
+
+            displayPersonal();
+
+            document.getElementById("personalEditForm").style.display =
+                "none";
+
+            alert("Personal information updated successfully!");
+
+        }
+
+
+        // ==================================
+        // CANCEL PERSONAL EDIT
+        // ==================================
+
+        function cancelPersonal() {
+
+            document.getElementById("personalEditForm").style.display =
+                "none";
+
+        }
+
+
+        // ==================================
+        // DISPLAY ACADEMIC INFORMATION
+        // ==================================
+
+        function displayAcademic() {
+
+            const data = getAcademicData();
+
+            document.getElementById("academicUniversity").textContent =
+                data.university;
+
+            document.getElementById("academicDepartment").textContent =
+                data.department;
+
+            document.getElementById("academicDegree").textContent =
+                data.degree;
+
+            document.getElementById("academicSemester").textContent =
+                data.semester;
+
+            document.getElementById("academicYear").textContent =
+                data.year;
+
+            document.getElementById("academicCGPA").textContent =
+                Number(data.cgpa).toFixed(2);
+
+        }
+
+
+        // ==================================
+        // EDIT ACADEMIC INFORMATION
+        // ==================================
+
+        function editAcademic() {
+
+            const data = getAcademicData();
+
+            document.getElementById("editUniversity").value =
+                data.university;
+
+            document.getElementById("editDepartment").value =
+                data.department;
+
+            document.getElementById("editDegree").value =
+                data.degree;
+
+            document.getElementById("editSemester").value =
+                data.semester;
+
+            document.getElementById("editYear").value =
+                data.year;
+
+            document.getElementById("editCGPA").value =
+                data.cgpa;
+
+            document.getElementById("academicEditForm").style.display =
+                "block";
+
+            document.getElementById("academicEditForm").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+
+        // ==================================
+        // SAVE ACADEMIC INFORMATION
+        // ==================================
+
+        function saveAcademic(event) {
+
+            event.preventDefault();
+
+            const cgpa = Number(
+                document.getElementById("editCGPA").value
+            );
+
+            if (cgpa < 0 || cgpa > 4 || !Number.isFinite(cgpa)) {
+
+                alert("CGPA must be between 0 and 4.");
+                return;
+
+            }
+
+            const data = {
+
+                university: document.getElementById("editUniversity").value.trim(),
+
+                department: document.getElementById("editDepartment").value.trim(),
+
+                degree: document.getElementById("editDegree").value.trim(),
+
+                semester: document.getElementById("editSemester").value.trim(),
+
+                year: document.getElementById("editYear").value,
+
+                cgpa: cgpa.toFixed(2)
+
+            };
+
+
+            // SAVE ACADEMIC DATA
+
+            localStorage.setItem(
+                "studentAcademic",
+                JSON.stringify(data)
+            );
+
+
+            displayAcademic();
+
+            document.getElementById("academicEditForm").style.display =
+                "none";
+
+            alert("Academic information updated successfully!");
+
+        }
+
+
+        // ==================================
+        // CANCEL ACADEMIC EDIT
+        // ==================================
+
+        function cancelAcademic() {
+
+            document.getElementById("academicEditForm").style.display =
+                "none";
+
+        }
+
+
+        // ==================================
+        // PAGE INITIALIZATION
+        // ==================================
+
+        displayPersonal();
+
+        displayAcademic();
+
+    </script>
+
+</body>
+
+</html>

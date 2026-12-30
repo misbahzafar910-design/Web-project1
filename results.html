@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniConnect | Results</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* RESULTS PAGE */
+
+        .results-welcome {
+            background: linear-gradient(120deg, #1d4e89, #3478bd);
+            color: white;
+            padding: 28px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .results-welcome h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .results-welcome p {
+            font-size: 14px;
+        }
+
+        .results-welcome span {
+            font-size: 42px;
+        }
+
+        .results-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .results-card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .semester-selector {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0;
+            flex-wrap: wrap;
+        }
+
+        .semester-selector label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .semester-selector select {
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+            margin-top: 10px;
+        }
+
+        .results-table th {
+            background: #1d4e89;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .results-table td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .results-table tbody tr:hover {
+            background: #f7faff;
+        }
+
+        .pass-badge {
+            background: #e3f7eb;
+            color: #218653;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .fail-badge {
+            background: #fde8e8;
+            color: #c0392b;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .semester-summary {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: #f5f8fc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 22px;
+        }
+
+        .semester-summary div {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .semester-summary span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .semester-summary strong {
+            font-size: 20px;
+            color: #1d4e89;
+        }
+
+        .result-pass {
+            color: #218653 !important;
+        }
+
+        .result-fail {
+            color: #c0392b !important;
+        }
+
+        .result-message {
+            background: #eaf3ff;
+            border-left: 4px solid #3478bd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .result-message h3 {
+            margin-bottom: 8px;
+            color: #1d4e89;
+        }
+
+        .result-message p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 650px) {
+            .results-welcome h1 {
+                font-size: 20px;
+            }
+
+            .results-card {
+                padding: 17px;
+            }
+
+            .semester-summary {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="dashboard-body">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">UniConnect</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="profile.html">👤 My Profile</a>
+            <a href="attendance.html">📊 Attendance</a>
+            <a href="results.html" class="active">📋 Results</a>
+            <a href="courses.html">📚 Courses</a>
+            <a href="timetable.html">🗓 Timetable</a>
+            <a href="assignments.html">📝 Assignments</a>
+            <a href="notifications.html">🔔 Notifications</a>
+
+        </nav>
+
+        <a href="#" class="logout" onclick="logoutStudent()">↪ Logout</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Academic Results</h2>
+                <p>View your semester performance and grades</p>
+            </div>
+
+            <div class="student-info">
+                <span>👩‍🎓</span>
+                <div>
+                    <strong id="resultStudentName">Student</strong>
+                    <small>BS Computer Science</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="results-welcome">
+
+            <div>
+                <h1>Your Academic Performance</h1>
+                <p>Track your achievements and academic progress.</p>
+            </div>
+
+            <span>🎓</span>
+
+        </section>
+
+
+        <!-- RESULT SUMMARY -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">⭐</div>
+                <p>Current GPA</p>
+                <h2 id="currentGPA">3.50</h2>
+                <small>Selected semester</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">🏆</div>
+                <p>Overall CGPA</p>
+                <h2>3.30</h2>
+                <small>Cumulative performance</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">📚</div>
+                <p>Total Subjects</p>
+                <h2 id="totalSubjects">6</h2>
+                <small>Selected semester</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">✓</div>
+                <p>Result Status</p>
+                <h2 id="overallStatus">Pass</h2>
+                <small>Selected semester</small>
+            </div>
+
+        </section>
+
+
+        <!-- SEMESTER RESULTS -->
+
+        <section class="results-card">
+
+            <h2>Semester Results</h2>
+
+            <p class="card-subtitle">
+                Select a semester to view its academic record.
+            </p>
+
+            <div class="semester-selector">
+
+                <label for="semester">Select Semester:</label>
+
+                <select id="semester" onchange="showSemesterResult()">
+
+                    <option value="6">6th Semester</option>
+                    <option value="5">5th Semester</option>
+                    <option value="4">4th Semester</option>
+                    <option value="3">3rd Semester</option>
+                    <option value="2">2nd Semester</option>
+                    <option value="1">1st Semester</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- RESULT TABLE -->
+
+            <div class="table-container">
+
+                <table class="results-table">
+
+                    <thead>
+                        <tr>
+                            <th>Course Name</th>
+                            <th>Course Code</th>
+                            <th>Total Marks</th>
+                            <th>Obtained Marks</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- RESULT SUMMARY -->
+
+            <div class="semester-summary">
+
+                <div>
+                    <span>Total Marks</span>
+                    <strong id="totalMarks">600</strong>
+                </div>
+
+                <div>
+                    <span>Obtained Marks</span>
+                    <strong id="obtainedMarks">500</strong>
+                </div>
+
+                <div>
+                    <span>Semester GPA</span>
+                    <strong id="semesterGPA">3.50</strong>
+                </div>
+
+                <div>
+                    <span>Semester Status</span>
+                    <strong class="result-pass" id="semesterStatus">Passed</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERFORMANCE MESSAGE -->
+
+        <section class="result-message">
+
+            <h3>Keep Moving Forward!</h3>
+
+            <p id="performanceMessage">
+                Your academic performance reflects your hard work.
+                Continue learning and improving your skills.
+            </p>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 UniConnect. All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+    <script>
+
+        // DEMO RESULT DATA FOR DIFFERENT SEMESTERS
+
+        const semesterData = {
+
+            6: [
+                { name: "Web Engineering", code: "CS-601", marks: 88 },
+                { name: "Database Systems", code: "CS-602", marks: 82 },
+                { name: "Artificial Intelligence", code: "CS-603", marks: 85 },
+                { name: "Software Engineering", code: "CS-604", marks: 79 },
+                { name: "Computer Networks", code: "CS-605", marks: 80 },
+                { name: "Human Computer Interaction", code: "CS-606", marks: 86 }
+            ],
+
+            5: [
+                { name: "Data Structures", code: "CS-501", marks: 84 },
+                { name: "Operating Systems", code: "CS-502", marks: 78 },
+                { name: "Computer Organization", code: "CS-503", marks: 81 },
+                { name: "Theory of Automata", code: "CS-504", marks: 75 },
+                { name: "Probability and Statistics", code: "CS-505", marks: 88 },
+                { name: "Technical Writing", code: "CS-506", marks: 82 }
+            ],
+
+            4: [
+                { name: "Object Oriented Programming", code: "CS-401", marks: 85 },
+                { name: "Database Fundamentals", code: "CS-402", marks: 80 },
+                { name: "Computer Architecture", code: "CS-403", marks: 76 },
+                { name: "Discrete Structures", code: "CS-404", marks: 83 },
+                { name: "Linear Algebra", code: "CS-405", marks: 79 },
+                { name: "Communication Skills", code: "CS-406", marks: 87 }
+            ],
+
+            3: [
+                { name: "Programming Fundamentals", code: "CS-301", marks: 86 },
+                { name: "Digital Logic Design", code: "CS-302", marks: 82 },
+                { name: "Calculus", code: "CS-303", marks: 75 },
+                { name: "English Composition", code: "CS-304", marks: 80 },
+                { name: "Introduction to Computing", code: "CS-305", marks: 89 },
+                { name: "Islamic Studies", code: "CS-306", marks: 85 }
+            ],
+
+            2: [
+                { name: "Programming II", code: "CS-201", marks: 82 },
+                { name: "Calculus II", code: "CS-202", marks: 78 },
+                { name: "Physics", code: "CS-203", marks: 85 },
+                { name: "English II", code: "CS-204", marks: 80 },
+                { name: "Pakistan Studies", code: "CS-205", marks: 88 },
+                { name: "Applied Mathematics", code: "CS-206", marks: 76 }
+            ],
+
+            1: [
+                { name: "Introduction to Programming", code: "CS-101", marks: 80 },
+                { name: "Basic Mathematics", code: "CS-102", marks: 75 },
+                { name: "English I", code: "CS-103", marks: 82 },
+                { name: "Introduction to IT", code: "CS-104", marks: 85 },
+                { name: "Applied Physics", code: "CS-105", marks: 78 },
+                { name: "Islamic Studies", code: "CS-106", marks: 88 }
+            ]
+
+        };
+
+
+        // CALCULATE GRADE
+
+        function getGrade(marks) {
+
+            if (marks >= 85) return "A";
+            if (marks >= 80) return "A-";
+            if (marks >= 75) return "B+";
+            if (marks >= 70) return "B";
+            if (marks >= 65) return "B-";
+            if (marks >= 60) return "C+";
+            if (marks >= 50) return "C";
+
+            return "F";
+        }
+
+
+        // CALCULATE GPA (DEMO SCALE)
+
+        function getGPA(marks) {
+
+            if (marks >= 85) return 4.0;
+            if (marks >= 80) return 3.7;
+            if (marks >= 75) return 3.3;
+            if (marks >= 70) return 3.0;
+            if (marks >= 65) return 2.7;
+            if (marks >= 60) return 2.3;
+            if (marks >= 50) return 2.0;
+
+            return 0;
+        }
+
+
+        // DISPLAY SEMESTER RESULTS
+
+        function showSemesterResult() {
+
+            const semester = document.getElementById("semester").value;
+
+            const subjects = semesterData[semester];
+
+            const table = document.getElementById("resultTable");
+
+            table.innerHTML = "";
+
+            let totalMarks = subjects.length * 100;
+            let obtainedMarks = 0;
+            let totalGPA = 0;
+            let failedSubjects = 0;
+
+            subjects.forEach(subject => {
+
+                const marks = subject.marks;
+                const grade = getGrade(marks);
+                const gpa = getGPA(marks);
+                const status = marks >= 50 ? "Pass" : "Fail";
+
+                obtainedMarks += marks;
+                totalGPA += gpa;
+
+                if (status === "Fail") {
+                    failedSubjects++;
+                }
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${subject.name}</td>
+                    <td>${subject.code}</td>
+                    <td>100</td>
+                    <td>${marks}</td>
+                    <td>${grade}</td>
+                    <td>
+                        <span class="${status === "Pass" ? "pass-badge" : "fail-badge"}">
+                            ${status}
+                        </span>
+                    </td>
+                `;
+
+                table.appendChild(row);
+
+            });
+
+            const semesterGPA = (totalGPA / subjects.length).toFixed(2);
+
+            const semesterStatus = failedSubjects === 0 ? "Passed" : "Failed";
+
+            // UPDATE SUMMARY
+
+            document.getElementById("totalMarks").textContent = totalMarks;
+
+            document.getElementById("obtainedMarks").textContent = obtainedMarks;
+
+            document.getElementById("semesterGPA").textContent = semesterGPA;
+
+            document.getElementById("currentGPA").textContent = semesterGPA;
+
+            document.getElementById("totalSubjects").textContent = subjects.length;
+
+            document.getElementById("overallStatus").textContent =
+                failedSubjects === 0 ? "Pass" : "Fail";
+
+            const statusElement = document.getElementById("semesterStatus");
+
+            statusElement.textContent = semesterStatus;
+
+            statusElement.className =
+                failedSubjects === 0 ? "result-pass" : "result-fail";
+
+            // UPDATE PERFORMANCE MESSAGE
+
+            const percentage = (obtainedMarks / totalMarks) * 100;
+
+            let message = "";
+
+            if (failedSubjects > 0) {
+                message = "Some subjects need improvement. Review your results and focus on your studies.";
+            }
+            else if (percentage >= 85) {
+                message = "Excellent performance! Keep up your hard work and continue achieving your goals.";
+            }
+            else if (percentage >= 70) {
+                message = "Good performance! Keep learning and continue improving your academic skills.";
+            }
+            else {
+                message = "You passed this semester. Keep practicing and work towards improving your results.";
+            }
+
+            document.getElementById("performanceMessage").textContent = message;
+
+        }
+
+
+        // DISPLAY LOGGED-IN STUDENT NAME
+
+        const currentStudent = JSON.parse(
+            localStorage.getItem("loggedInStudent")
+        );
+
+        if (currentStudent) {
+
+            document.getElementById("resultStudentName").textContent =
+                currentStudent.name || "Student";
+
+        }
+
+
+        // LOAD DEFAULT SEMESTER
+
+        showSemesterResult();
+
+    </script>
+
+</body>
+</html>
+

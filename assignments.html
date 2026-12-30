@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniConnect | Assignments</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .assignment-welcome {
+            background: linear-gradient(135deg, #183b56, #2874a6);
+            color: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .assignment-welcome h1 {
+            margin-bottom: 8px;
+        }
+
+        .assignment-welcome span {
+            font-size: 45px;
+        }
+
+        .assignment-section,
+        .assignment-form-section {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .assignment-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .assignment-heading p {
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .assignment-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .assignment-controls input,
+        .assignment-controls select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .assignments-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .assignment-card {
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .assignment-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        }
+
+        .assignment-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .assignment-icon {
+            font-size: 30px;
+        }
+
+        .pending-badge,
+        .submitted-badge {
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending-badge {
+            background: #fff1d6;
+            color: #a76b00;
+        }
+
+        .submitted-badge {
+            background: #dff5e7;
+            color: #218447;
+        }
+
+        .assignment-card h3 {
+            margin-bottom: 9px;
+            color: #183b56;
+        }
+
+        .assignment-description {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .assignment-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .assignment-info span {
+            color: #777;
+        }
+
+        .assignment-info strong {
+            text-align: right;
+        }
+
+        .assignment-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 17px;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            background: #218447;
+        }
+
+        .edit-btn {
+            background: #2874a6;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .undo-btn {
+            background: #777;
+        }
+
+        .assignment-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .primary-btn,
+        .cancel-btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .primary-btn {
+            background: #183b56;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #777;
+            color: white;
+        }
+
+        .assignment-reminder {
+            background: #fff8e8;
+            padding: 18px;
+            border-left: 4px solid #e0a52b;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .assignment-reminder p {
+            margin-top: 7px;
+            color: #666;
+        }
+
+        .no-assignments {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media(max-width: 700px) {
+            .assignments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assignment-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="dashboard-body">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">UniConnect</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="profile.html">👤 My Profile</a>
+            <a href="attendance.html">📊 Attendance</a>
+            <a href="results.html">📋 Results</a>
+            <a href="courses.html">📚 Courses</a>
+            <a href="timetable.html">🗓 Timetable</a>
+            <a href="assignments.html" class="active">📝 Assignments</a>
+            <a href="notifications.html">🔔 Notifications</a>
+
+        </nav>
+
+        <a href="index.html" class="logout" onclick="logoutStudent()">↪ Logout</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2>Assignments</h2>
+                <p>Manage your academic assignments</p>
+            </div>
+
+            <div class="student-info">
+
+                <span>👩‍🎓</span>
+
+                <div>
+                    <strong id="studentName">Student</strong>
+                    <small>BS Computer Science</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+
+        <section class="assignment-welcome">
+
+            <div>
+                <h1>My Assignments</h1>
+
+                <p>
+                    Stay organized and complete your
+                    academic tasks on time.
+                </p>
+            </div>
+
+            <span>📝</span>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📚</div>
+                <p>Total Assignments</p>
+                <h2 id="totalAssignments">0</h2>
+                <small>All assignments</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <p>Pending</p>
+                <h2 id="pendingAssignments">0</h2>
+                <small>Not submitted</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Submitted</p>
+                <h2 id="submittedAssignments">0</h2>
+                <small>Completed assignments</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">📅</div>
+                <p>Upcoming Deadlines</p>
+                <h2 id="upcomingAssignments">0</h2>
+                <small>Pending future deadlines</small>
+            </div>
+
+        </section>
+
+
+        <!-- ADD ASSIGNMENT FORM -->
+
+        <section class="assignment-form-section">
+
+            <h2 id="formHeading">➕ Add New Assignment</h2>
+
+            <p style="color:#777; margin-top:6px;">
+                Enter your assignment details below.
+            </p>
+
+            <form id="assignmentForm">
+
+                <div class="assignment-form-grid">
+
+                    <div class="form-group">
+                        <label>Assignment Title</label>
+                        <input type="text" id="assignmentTitle"
+                            placeholder="Enter assignment title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" id="assignmentSubject"
+                            placeholder="e.g. Web Engineering" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="assignmentDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="assignmentStatus">
+                            <option value="pending">Pending</option>
+                            <option value="submitted">Submitted</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea id="assignmentDescription"
+                            placeholder="Write assignment details..."></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn" id="saveBtn">
+                    Save Assignment
+                </button>
+
+                <button type="button" class="cancel-btn"
+                    id="cancelBtn" onclick="cancelEdit()"
+                    style="display:none;">
+                    Cancel
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ASSIGNMENT LIST -->
+
+        <section class="assignment-section">
+
+            <div class="assignment-heading">
+
+                <div>
+                    <h2>All Assignments</h2>
+
+                    <p>
+                        View and manage your assignments.
+                    </p>
+                </div>
+
+                <div class="assignment-controls">
+
+                    <input type="search" id="assignmentSearch"
+                        placeholder="Search assignment...">
+
+                    <select id="assignmentFilter">
+
+                        <option value="all">All Assignments</option>
+                        <option value="pending">Pending</option>
+                        <option value="submitted">Submitted</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="assignments-grid" id="assignmentsGrid"></div>
+
+            <p id="noAssignments" class="no-assignments">
+                No assignments found!
+            </p>
+
+        </section>
+
+
+        <!-- REMINDER -->
+
+        <section class="assignment-reminder">
+
+            <h3>📌 Assignment Reminder</h3>
+
+            <p>
+                Complete your assignments before the deadline
+                and update their status after submission.
+            </p>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 UniConnect. All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <script src="js/script.js"></script>
+
+    <script>
+
+        // LOGGED-IN STUDENT
+
+        let loggedStudent = {};
+
+        try {
+            loggedStudent = JSON.parse(
+                localStorage.getItem("loggedInStudent")
+            ) || {};
+        } catch (error) {
+            loggedStudent = {};
+        }
+
+        document.getElementById("studentName").textContent =
+            loggedStudent.name || "Student";
+
+
+        // STUDENT-SPECIFIC STORAGE
+
+        const studentKey =
+            loggedStudent.email ||
+            loggedStudent.studentId ||
+            "defaultStudent";
+
+        const storageKey = "uniConnectAssignments_" + studentKey;
+
+
+        // DEFAULT DEMO ASSIGNMENTS
+
+        const defaultAssignments = [
+
+            {
+                id: 1,
+                title: "Website Development Project",
+                subject: "Web Engineering",
+                date: "2026-12-25",
+                description: "Develop a responsive website using HTML, CSS and JavaScript.",
+                status: "pending"
+            },
+
+            {
+                id: 2,
+                title: "Database Design",
+                subject: "Database Systems",
+                date: "2026-12-18",
+                description: "Create an ER diagram and database structure for a student system.",
+                status: "submitted"
+            },
+
+            {
+                id: 3,
+                title: "AI Research Report",
+                subject: "Artificial Intelligence",
+                date: "2026-12-28",
+                description: "Prepare a short research report about artificial intelligence.",
+                status: "pending"
+            },
+
+            {
+                id: 4,
+                title: "Software Development Report",
+                subject: "Software Engineering",
+                date: "2026-12-15",
+                description: "Explain software development life cycle and its phases.",
+                status: "submitted"
+            }
+
+        ];
+
+
+        // LOAD SAVED DATA
+
+        let assignments = [];
+
+        try {
+
+            const savedData = localStorage.getItem(storageKey);
+
+            assignments = savedData === null
+                ? defaultAssignments
+                : JSON.parse(savedData);
+
+            if (!Array.isArray(assignments)) {
+                assignments = defaultAssignments;
+            }
+
+        } catch (error) {
+            assignments = defaultAssignments;
+        }
+
+
+        // SAVE DATA
+
+        function saveAssignments() {
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(assignments)
+            );
+
+        }
+
+
+        // SAFE TEXT
+
+        function safeText(value) {
+
+            return String(value).replace(/[&<>"']/g, function(char) {
+
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return entities[char];
+
+            });
+
+        }
+
+
+        // FORMAT DATE
+
+        function formatDate(date) {
+
+            if (!date) return "-";
+
+            const parts = date.split("-");
+
+            return parts[2] + " " +
+                new Date(date + "T00:00:00").toLocaleString(
+                    "en-US",
+                    { month: "long" }
+                ) + " " + parts[0];
+
+        }
+
+
+        // DISPLAY ASSIGNMENTS
+
+        function displayAssignments() {
+
+            const grid = document.getElementById("assignmentsGrid");
+
+            const filter =
+                document.getElementById("assignmentFilter").value;
+
+            const search =
+                document.getElementById("assignmentSearch")
+                    .value.toLowerCase().trim();
+
+            grid.innerHTML = "";
+
+
+            const filtered = assignments.filter(item => {
+
+                const matchesStatus =
+                    filter === "all" || item.status === filter;
+
+                const matchesSearch =
+                    item.title.toLowerCase().includes(search) ||
+                    item.subject.toLowerCase().includes(search);
+
+                return matchesStatus && matchesSearch;
+
+            });
+
+
+            filtered.forEach(item => {
+
+                const card = document.createElement("div");
+
+                card.className = "assignment-card";
+
+                const isSubmitted = item.status === "submitted";
+
+                const badge = isSubmitted
+                    ? '<span class="submitted-badge">Submitted</span>'
+                    : '<span class="pending-badge">Pending</span>';
+
+                const statusButton = isSubmitted
+                    ? `<button class="action-btn undo-btn"
+                        onclick="changeStatus(${item.id}, 'pending')">
+                        Mark Pending
+                       </button>`
+                    : `<button class="action-btn submit-btn"
+                        onclick="changeStatus(${item.id}, 'submitted')">
+                        Mark Submitted
+                       </button>`;
+
+
+                card.innerHTML = `
+
+                    <div class="assignment-card-header">
+
+                        <span class="assignment-icon">📝</span>
+
+                        ${badge}
+
+                    </div>
+
+                    <h3>${safeText(item.title)}</h3>
+
+                    <p class="assignment-description">
+                        ${safeText(item.description || "No description provided.")}
+                    </p>
+
+                    <div class="assignment-info">
+                        <span>📚 Subject</span>
+                        <strong>${safeText(item.subject)}</strong>
+                    </div>
+
+                    <div class="assignment-info">
+                        <span>📅 Due Date</span>
+                        <strong>${formatDate(item.date)}</strong>
+                    </div>
+
+                    <div class="assignment-actions">
+
+                        ${statusButton}
+
+                        <button class="action-btn edit-btn"
+                            onclick="editAssignment(${item.id})">
+                            Edit
+                        </button>
+
+                        <button class="action-btn delete-btn"
+                            onclick="deleteAssignment(${item.id})">
+                            Delete
+                        </button>
+
+                    </div>
+
+                `;
+
+                grid.appendChild(card);
+
+            });
+
+
+            document.getElementById("noAssignments").style.display =
+                filtered.length === 0 ? "block" : "none";
+
+
+            updateSummary();
+
+        }
+
+
+        // UPDATE SUMMARY
+
+        function updateSummary() {
+
+            const total = assignments.length;
+
+            const pending = assignments.filter(
+                item => item.status === "pending"
+            ).length;
+
+            const submitted = assignments.filter(
+                item => item.status === "submitted"
+            ).length;
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const upcoming = assignments.filter(item => {
+
+                const dueDate = new Date(item.date + "T00:00:00");
+
+                return item.status === "pending" &&
+                    dueDate >= today;
+
+            }).length;
+
+
+            document.getElementById("totalAssignments").textContent = total;
+
+            document.getElementById("pendingAssignments").textContent = pending;
+
+            document.getElementById("submittedAssignments").textContent = submitted;
+
+            document.getElementById("upcomingAssignments").textContent = upcoming;
+
+        }
+
+
+        // ADD / UPDATE ASSIGNMENT
+
+        let editingId = null;
+
+        document.getElementById("assignmentForm").addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                const title =
+                    document.getElementById("assignmentTitle").value.trim();
+
+                const subject =
+                    document.getElementById("assignmentSubject").value.trim();
+
+                const date =
+                    document.getElementById("assignmentDate").value;
+
+                const status =
+                    document.getElementById("assignmentStatus").value;
+
+                const description =
+                    document.getElementById("assignmentDescription").value.trim();
+
+
+                const newAssignment = {
+
+                    id: editingId || Date.now(),
+
+                    title: title,
+
+                    subject: subject,
+
+                    date: date,
+
+                    status: status,
+
+                    description: description
+
+                };
+
+
+                if (editingId !== null) {
+
+                    assignments = assignments.map(item =>
+                        item.id === editingId ? newAssignment : item
+                    );
+
+                    alert("Assignment updated successfully!");
+
+                } else {
+
+                    assignments.push(newAssignment);
+
+                    alert("Assignment added successfully!");
+
+                }
+
+
+                saveAssignments();
+
+                displayAssignments();
+
+                document.getElementById("assignmentForm").reset();
+
+                cancelEdit();
+
+            }
+        );
+
+
+        // EDIT ASSIGNMENT
+
+        function editAssignment(id) {
+
+            const item = assignments.find(
+                assignment => assignment.id === id
+            );
+
+            if (!item) return;
+
+            editingId = id;
+
+            document.getElementById("assignmentTitle").value = item.title;
+
+            document.getElementById("assignmentSubject").value = item.subject;
+
+            document.getElementById("assignmentDate").value = item.date;
+
+            document.getElementById("assignmentStatus").value = item.status;
+
+            document.getElementById("assignmentDescription").value =
+                item.description;
+
+
+            document.getElementById("formHeading").textContent =
+                "✏️ Edit Assignment";
+
+            document.getElementById("saveBtn").textContent =
+                "Update Assignment";
+
+            document.getElementById("cancelBtn").style.display =
+                "inline-block";
+
+
+            document.querySelector(".assignment-form-section")
+                .scrollIntoView({ behavior: "smooth" });
+
+        }
+
+
+        // CANCEL EDIT
+
+        function cancelEdit() {
+
+            editingId = null;
+
+            document.getElementById("assignmentForm").reset();
+
+            document.getElementById("formHeading").textContent =
+                "➕ Add New Assignment";
+
+            document.getElementById("saveBtn").textContent =
+                "Save Assignment";
+
+            document.getElementById("cancelBtn").style.display =
+                "none";
+
+        }
+
+
+        // DELETE ASSIGNMENT
+
+        function deleteAssignment(id) {
+
+            if (!confirm("Are you sure you want to delete this assignment?")) {
+                return;
+            }
+
+            assignments = assignments.filter(
+                item => item.id !== id
+            );
+
+            saveAssignments();
+
+            displayAssignments();
+
+            alert("Assignment deleted successfully!");
+
+        }
+
+
+        // CHANGE STATUS
+
+        function changeStatus(id, status) {
+
+            assignments = assignments.map(item => {
+
+                if (item.id === id) {
+                    item.status = status;
+                }
+
+                return item;
+
+            });
+
+            saveAssignments();
+
+            displayAssignments();
+
+        }
+
+
+        // FILTER AND SEARCH
+
+        document.getElementById("assignmentFilter")
+            .addEventListener("change", displayAssignments);
+
+        document.getElementById("assignmentSearch")
+            .addEventListener("input", displayAssignments);
+
+
+        // INITIAL DISPLAY
+
+        saveAssignments();
+
+        displayAssignments();
+
+    </script>
+
+</body>
+</html>
+

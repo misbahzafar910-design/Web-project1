@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniConnect | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .welcome-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #243b55;
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-section h1 {
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #e5eaf0;
+            line-height: 1.6;
+        }
+
+        .welcome-icon {
+            font-size: 55px;
+        }
+
+        .stat-card a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .stat-card {
+            cursor: pointer;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .dashboard-card h3 {
+            color: #243b55;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .attendance-progress {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .progress-circle {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #315b85 var(--attendance-degree, 0deg),
+                #e8edf2 0deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .progress-circle::before {
+            content: "";
+            position: absolute;
+            width: 72px;
+            height: 72px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .progress-circle span {
+            position: relative;
+            font-weight: bold;
+            color: #243b55;
+        }
+
+        .class-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+            gap: 10px;
+        }
+
+        .class-item:last-child {
+            border-bottom: none;
+        }
+
+        .class-item p {
+            color: #888;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .class-item span {
+            color: #315b85;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .announcement-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .announcement-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .announcement-item p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .dashboard-card > a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #315b85;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty-dashboard {
+            color: #888;
+            padding: 15px 0;
+            font-size: 14px;
+        }
+
+        @media(max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section {
+                gap: 15px;
+            }
+
+            .welcome-icon {
+                font-size: 35px;
+            }
+
+            .attendance-progress {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">UniConnect</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="active">🏠 Dashboard</a>
+            <a href="profile.html">👤 My Profile</a>
+            <a href="attendance.html">📊 Attendance</a>
+            <a href="results.html">📋 Results</a>
+            <a href="courses.html">📚 Courses</a>
+            <a href="timetable.html">🗓 Timetable</a>
+            <a href="assignments.html">📝 Assignments</a>
+            <a href="notifications.html">🔔 Notifications</a>
+
+        </nav>
+
+        <a href="index.html" class="logout"
+           onclick="logoutStudent(); return false;">
+            Logout
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2>Student Dashboard</h2>
+                <p>Welcome to your academic portal</p>
+            </div>
+
+            <div class="student-info">
+                <div>
+                    <h3 id="dashboardStudentName">Student Name</h3>
+                    <p id="dashboardStudentEmail">student@email.com</p>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section">
+
+            <div>
+                <h1 id="welcomeName">Welcome Back!</h1>
+
+                <p>
+                    Here's an overview of your academic progress.
+                    Keep working towards your goals!
+                </p>
+            </div>
+
+            <div class="welcome-icon">🎓</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card"
+                 onclick="location.href='courses.html'">
+
+                <div class="stat-icon blue">📚</div>
+                <p>Total Courses</p>
+                <h2 id="totalCourses">0</h2>
+                <small>Current courses</small>
+
+            </div>
+
+            <div class="stat-card"
+                 onclick="location.href='attendance.html'">
+
+                <div class="stat-icon green">📊</div>
+                <p>Attendance</p>
+                <h2 id="attendancePercentage">--</h2>
+                <small>Overall attendance</small>
+
+            </div>
+
+            <div class="stat-card"
+                 onclick="location.href='results.html'">
+
+                <div class="stat-icon orange">⭐</div>
+                <p>Current CGPA</p>
+                <h2 id="currentCGPA">3.30</h2>
+                <small>Academic performance</small>
+
+            </div>
+
+            <div class="stat-card"
+                 onclick="location.href='assignments.html'">
+
+                <div class="stat-icon purple">📝</div>
+                <p>Pending Assignments</p>
+                <h2 id="pendingAssignments">0</h2>
+                <small>Assignments remaining</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOWER SECTION -->
+
+        <section class="dashboard-grid">
+
+            <!-- ATTENDANCE -->
+
+            <div class="dashboard-card">
+
+                <h3>Attendance Overview</h3>
+
+                <p class="card-subtitle">
+                    Your overall class attendance
+                </p>
+
+                <div class="attendance-progress">
+
+                    <div class="progress-circle"
+                         id="attendanceCircle">
+
+                        <span id="attendanceCircleText">--</span>
+
+                    </div>
+
+                    <div>
+                        <h3 id="attendanceMessage">
+                            Attendance Overview
+                        </h3>
+
+                        <p class="card-subtitle">
+                            Visit Attendance to manage your record.
+                        </p>
+                    </div>
+
+                </div>
+
+                <a href="attendance.html">View Attendance →</a>
+
+            </div>
+
+
+            <!-- UPCOMING CLASSES -->
+
+            <div class="dashboard-card">
+
+                <h3>Upcoming Classes</h3>
+
+                <p class="card-subtitle">
+                    Your saved class schedule
+                </p>
+
+                <div id="upcomingClasses"></div>
+
+                <a href="timetable.html">View Timetable →</a>
+
+            </div>
+
+
+            <!-- ASSIGNMENTS -->
+
+            <div class="dashboard-card">
+
+                <h3>Recent Assignments</h3>
+
+                <p class="card-subtitle">
+                    Your assignment information
+                </p>
+
+                <div id="recentAssignments"></div>
+
+                <a href="assignments.html">View All Assignments →</a>
+
+            </div>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <div class="dashboard-card announcements">
+
+                <h3>Recent Notifications</h3>
+
+                <p class="card-subtitle">
+                    Your latest notifications
+                </p>
+
+                <div id="recentNotifications"></div>
+
+                <a href="notifications.html">
+                    View All Notifications →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 UniConnect. All Rights Reserved.
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+    <script>
+
+        // LOGIN STUDENT INFORMATION
+
+        const student = JSON.parse(
+            localStorage.getItem("loggedInStudent")
+        );
+
+        if (!student) {
+
+            alert("Please login first.");
+
+            window.location.href = "index.html";
+
+        } else {
+
+            const studentName = student.name || "Student";
+            const studentEmail = student.email || "";
+
+            document.getElementById(
+                "dashboardStudentName"
+            ).textContent = studentName;
+
+            document.getElementById(
+                "dashboardStudentEmail"
+            ).textContent = studentEmail;
+
+            document.getElementById(
+                "welcomeName"
+            ).textContent = "Welcome Back, " + studentName + "!";
+
+        }
+
+
+        // STUDENT-SPECIFIC STORAGE KEYS
+
+        const studentKey = student
+            ? (student.email || student.studentId || "defaultStudent")
+            : "defaultStudent";
+
+
+        // LOAD COURSES
+
+        function loadCourses() {
+
+            const courses = JSON.parse(
+                localStorage.getItem("uniConnectCourses_" + studentKey)
+            ) || [];
+
+            document.getElementById(
+                "totalCourses"
+            ).textContent = courses.length;
+
+        }
+
+
+        // LOAD ASSIGNMENTS
+
+        function loadAssignments() {
+
+            const assignments = JSON.parse(
+                localStorage.getItem("uniConnectAssignments_" + studentKey)
+            ) || [];
+
+            const pending = assignments.filter(
+                item => item.status !== "Submitted"
+            );
+
+            document.getElementById(
+                "pendingAssignments"
+            ).textContent = pending.length;
+
+            const container = document.getElementById(
+                "recentAssignments"
+            );
+
+            const recent = assignments.slice(0, 3);
+
+            if (recent.length === 0) {
+
+                container.innerHTML =
+                    '<p class="empty-dashboard">No assignments added yet.</p>';
+
+                return;
+            }
+
+            container.innerHTML = recent.map(item => `
+
+                <div class="announcement-item">
+
+                    <strong>${safeText(item.title)}</strong>
+
+                    <p>
+                        ${safeText(item.subject || "No subject")}
+                        | ${safeText(item.status || "Pending")}
+                    </p>
+
+                </div>
+
+            `).join("");
+
+        }
+
+
+        // LOAD NOTIFICATIONS
+
+        function loadNotifications() {
+
+            const notifications = JSON.parse(
+                localStorage.getItem("uniConnectNotifications_" + studentKey)
+            ) || [];
+
+            const container = document.getElementById(
+                "recentNotifications"
+            );
+
+            const recent = notifications.slice(0, 3);
+
+            if (recent.length === 0) {
+
+                container.innerHTML =
+                    '<p class="empty-dashboard">No notifications available.</p>';
+
+                return;
+            }
+
+            container.innerHTML = recent.map(item => `
+
+                <div class="announcement-item">
+
+                    <strong>${safeText(item.title)}</strong>
+
+                    <p>
+                        ${safeText(item.read ? "Read" : "Unread")}
+                        | ${safeText(item.date || "")}
+                    </p>
+
+                </div>
+
+            `).join("");
+
+        }
+
+
+        // LOAD TIMETABLE
+
+        function loadTimetable() {
+
+            const classes = JSON.parse(
+                localStorage.getItem("uniConnectTimetable_" + studentKey)
+            ) || [];
+
+            const container = document.getElementById(
+                "upcomingClasses"
+            );
+
+            if (classes.length === 0) {
+
+                container.innerHTML =
+                    '<p class="empty-dashboard">No classes added yet.</p>';
+
+                return;
+            }
+
+            const dayOrder = {
+                Monday: 1,
+                Tuesday: 2,
+                Wednesday: 3,
+                Thursday: 4,
+                Friday: 5,
+                Saturday: 6
+            };
+
+            const sorted = [...classes].sort((a, b) => {
+
+                const dayDifference =
+                    (dayOrder[a.day] || 7) - (dayOrder[b.day] || 7);
+
+                if (dayDifference !== 0) {
+                    return dayDifference;
+                }
+
+                return (a.startTime || "").localeCompare(
+                    b.startTime || ""
+                );
+
+            });
+
+            container.innerHTML = sorted.slice(0, 3).map(item => `
+
+                <div class="class-item">
+
+                    <div>
+                        <strong>${safeText(item.subject)}</strong>
+                        <p>${safeText(item.room || "Room not specified")}</p>
+                    </div>
+
+                    <span>
+                        ${safeText(item.day)}
+                        <br>
+                        ${safeText(item.startTime || "")}
+                    </span>
+
+                </div>
+
+            `).join("");
+
+        }
+
+
+        // SAFE TEXT FUNCTION
+
+        function safeText(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+
+            });
+
+        }
+
+
+        // ATTENDANCE DISPLAY
+
+        // Attendance page is currently using sample data.
+        // Percentage will be connected after attendance data is saved dynamically.
+
+        document.getElementById(
+            "attendancePercentage"
+        ).textContent = "--";
+
+        document.getElementById(
+            "attendanceCircleText"
+        ).textContent = "--";
+
+        document.getElementById(
+            "attendanceMessage"
+        ).textContent = "No attendance data connected";
+
+
+        // CGPA DISPLAY
+
+        const academicData = JSON.parse(
+            localStorage.getItem("studentAcademic")
+        );
+
+        if (academicData && academicData.cgpa !== undefined) {
+
+            document.getElementById(
+                "currentCGPA"
+            ).textContent = academicData.cgpa;
+
+        }
+
+
+        // RUN ALL DASHBOARD FUNCTIONS
+
+        loadCourses();
+        loadAssignments();
+        loadNotifications();
+        loadTimetable();
+
+    </script>
+
+</body>
+</html>
+
